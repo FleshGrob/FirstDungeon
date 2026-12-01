@@ -127,6 +127,12 @@ namespace FirstDungeon.Scripts.PlayerScripts
             if (value) _airCount++;
             else _airCount--;
             
+            if (_airCount < 0)
+            {
+                Debug.LogWarning(_airCount + " air count is negative");
+                _airCount = 0;
+            }
+            
             IsInAir = _airCount > 0;
         }
 

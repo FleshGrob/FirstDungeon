@@ -45,6 +45,7 @@ public class FrogForm : MonoBehaviour
     SpriteRenderer _tongueSr;
     Sprite _originalSprite;
     
+    public bool IsFlying => _currentState == HookingState.Flying;
     HookingState _currentState;
     Coroutine _hookingRoutine;
     IPullable _pullable;

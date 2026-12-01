@@ -52,7 +52,7 @@ namespace FirstDungeon.Scripts.ObjectsScripts
 
         void OnTriggerEnter2D(Collider2D other)
         {
-            PlayerMovement playerMovement =  other.GetComponent<PlayerMovement>();
+            PlayerMovement playerMovement = other.GetComponent<PlayerMovement>();
             if (playerMovement == null) return;
             _playerMovement = playerMovement;
         }
@@ -60,16 +60,18 @@ namespace FirstDungeon.Scripts.ObjectsScripts
         void OnTriggerStay2D(Collider2D other)
         {
             if (_playerMovement == null) return;
+            if (_playerMovement.gameObject != other.gameObject) return;
 
             Vector2 playerPos = other.bounds.center;
+            bool isOnPlatform = _col.OverlapPoint(playerPos) && !Player.Instance.FrogShape.IsFlying;
 
-            if (!_col.OverlapPoint(playerPos) && _playerMovement.Platform == this)
+            if (!isOnPlatform && _playerMovement.Platform == this)
             {
                 _playerMovement.SetPlatform(null);
                 return;
             }
             
-            if (!_col.OverlapPoint(playerPos)) return;
+            if (!isOnPlatform) return;
             
             _playerMovement.SetPlatform(this);
         }

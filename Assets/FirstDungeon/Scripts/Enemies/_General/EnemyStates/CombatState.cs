@@ -40,7 +40,7 @@ namespace FirstDungeon.Scripts.Enemies.General.EnemyStates
                 _enemy.StateMachine.ChangeState(new ChaseState(_enemy));
             }
         }
-        
+
         public void Exit() { }
     }
 }

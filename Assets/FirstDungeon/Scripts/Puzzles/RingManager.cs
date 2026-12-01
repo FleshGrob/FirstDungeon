@@ -25,6 +25,8 @@ namespace FirstDungeon.Scripts.PuzzleScripts
 
         public void GetFrog(int frogID, Projectile frog)
         {
+            if (_projectile != null) _projectile.OnDisposed -= Fail;
+            
             _projectile = frog;
             RightID = frogID;
             _projectile.OnDisposed += Fail;

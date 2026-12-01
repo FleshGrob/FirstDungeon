@@ -63,6 +63,8 @@ namespace FirstDungeon.Scripts.Managers
 
         void OnDestroy()
         {
+            if (Instance != this) return;
+            
             _controls.GamePlay.Move.performed -= ChangeMove;
             _controls.GamePlay.Move.canceled -= ChangeMove;
 

@@ -24,7 +24,7 @@ public class Pullable : MonoBehaviour, IPullable
     IEnumerator PullingRoutine(Vector2 frogPosition, float speed, float offset)
     {
         Rb.bodyType = RigidbodyType2D.Dynamic;
-        IsInAir  = true;
+        IsInAir = true;
             
         float distance = Vector2.Distance(Rb.position, frogPosition);
             

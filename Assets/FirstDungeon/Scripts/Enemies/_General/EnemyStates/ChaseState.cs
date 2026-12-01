@@ -34,7 +34,8 @@ namespace FirstDungeon.Scripts.Enemies.General.EnemyStates
 
         public void Exit()
         {
-            _enemy.Agent.isStopped = true;
+            _enemy.Agent.ResetPath();
+            _enemy.Agent.velocity = Vector3.zero;
         }
     }
 }

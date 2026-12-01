@@ -97,8 +97,11 @@ namespace FirstDungeon.Scripts.PlayerScripts
 
         public void SetPlatform(MovingPlatform platform)
         {
+            bool wasOnPlatform = Platform != null;
+            
             Platform = platform;
-            Player.Instance.State.GetInAir(platform != null);
+            
+            if (wasOnPlatform != (platform != null)) Player.Instance.State.GetInAir(platform != null);
         }
     }
 }

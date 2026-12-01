@@ -56,7 +56,11 @@ namespace FirstDungeon.Scripts.Enemies.General.EnemyStates
             }
         }
 
-        public void Exit() { }
+        public void Exit()
+        {
+            _enemy.Agent.ResetPath();
+            _enemy.Agent.velocity = Vector3.zero;
+        }
 
         void PickNewTarget()
         {

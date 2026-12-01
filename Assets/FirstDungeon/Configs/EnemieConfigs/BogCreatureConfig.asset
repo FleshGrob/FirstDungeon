@@ -18,17 +18,22 @@ MonoBehaviour:
   PatrolIdleTimeMax: 4
   PatrolMoveSpeed: 0.5
   AggroRadius: 6
-  ChaseMoveSpeed: 1
-  BasicAttackCooldown: 0
-  BasicAttackCastTime: 0
+  ChaseMoveSpeed: 0.5
+  BasicAttackCooldown: 2
+  BasicAttackCastTime: 0.5
   BasicAttackDamage: 1
-  BasicAttackRange: 2.25
-  SpecialAttackCooldownMin: 0
-  SpecialAttackCooldownMax: 0
-  SpecialAttackCastTime: 0
+  BasicAttackRange: 2
+  BasicAttackDuration: 1
+  SpecialAttackCooldownMin: 10
+  SpecialAttackCooldownMax: 12
+  SpecialAttackCastTime: 1
   SpecialAttackDamage: 1
   SpecialAttackRange: 5
+  SpecialAttackDuration: 3
   DefenseCooldown: 5
   ProjectileDetectRadius: 2
   PlayerProximityRadius: 0
   PlayerProximityCooldown: 0
+  TeleportMaxAttempts: 50
+  TeleportCooldown: 11
+  TeleportFailCooldown: 1

@@ -14,7 +14,7 @@ public class SafePoint : MonoBehaviour
 
     void OnDestroy()
     {
-        InputManager.Instance.OnInteractKeyPressed -= Restore;
+        if (InputManager.Instance != null) InputManager.Instance.OnInteractKeyPressed -= Restore;
     }
 
     void OnTriggerEnter2D(Collider2D other)

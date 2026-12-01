@@ -31,7 +31,7 @@ public class EnergyStone : MonoBehaviour
 
     void OnDestroy()
     {
-        InputManager.Instance.OnCastKeyPressed -= Cast;
+        if (InputManager.Instance != null) InputManager.Instance.OnCastKeyPressed -= Cast;
         Health.OnDamaged -= CancelCast;
         State.OnStunned -= CancelCast;
     }

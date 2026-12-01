@@ -47,10 +47,6 @@ namespace FirstDungeon.Scripts.ObjectsScripts
                 _sr.color = _manager.ActiveColor;
                 _manager.CheckHit();
             }
-            else
-            {
-                _manager.Restart();
-            }
         }
 
         public void Cancel()

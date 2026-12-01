@@ -8,12 +8,10 @@ namespace FirstDungeon.Scripts.OtherScripts
     {
         [SerializeField] Color _darkColor;  
         
-        SpriteRenderer _sr;
         float _speed;
         int _damage;
         
         public Rigidbody2D Rb { get; private set; }
-        public bool IsDark { get; private set; }
         
         public event Action OnDisposed;
         Action _onHit;
@@ -22,12 +20,10 @@ namespace FirstDungeon.Scripts.OtherScripts
         void Awake()
         {
             Rb = GetComponent<Rigidbody2D>();
-            _sr = GetComponent<SpriteRenderer>();
         }
         
         void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.GetComponent<DarkFlame>() != null) return;
             if (other.GetComponent<Mirror>() != null) return;
             if (other.GetComponent<Ring>() != null) return;
             
@@ -60,13 +56,6 @@ namespace FirstDungeon.Scripts.OtherScripts
         public void Reflect(Vector2 newDirection)
         {
             Rb.linearVelocity = newDirection * _speed;
-        }
-
-        public void TurnDark()
-        {
-            _sr.color = _darkColor;
-            IsDark = true;
-            _damage *= 2;
         }
     }
 }
