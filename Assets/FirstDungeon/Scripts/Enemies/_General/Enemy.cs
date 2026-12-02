@@ -16,9 +16,11 @@ public abstract class Enemy : MonoBehaviour, IPullable
     [SerializeField] GameObject _energyDropPrefab;
     [SerializeField] LayerMask _projectileLayer;
     [SerializeField] protected bool _isStunned;
+    [SerializeField, Range(23, 44)] float _facingThreshold = 30;
     
     float _hurtTime = 0.5f;
     float _defenseTimer;
+    float _minFacingSpeedSqr = 0.02f;
     protected bool _canWalk = true;
     
     protected Rigidbody2D _rb;
@@ -92,14 +94,8 @@ public abstract class Enemy : MonoBehaviour, IPullable
             Defense(); 
             _defenseTimer = Config.DefenseCooldown; 
         }
-        
-        float ax = Mathf.Abs(Agent.velocity.x);
-        float ay = Mathf.Abs(Agent.velocity.y);
-        
-        if (Agent.velocity.sqrMagnitude < 0.02f) return; 
-        
-        if (ax > ay) Facing = Agent.velocity.x > 0 ? Vector2.right : Vector2.left;
-        else if (ay > ax) Facing = Agent.velocity.y > 0 ? Vector2.up : Vector2.down;
+
+        UpdateFacingFromVelocity();
     }
 
     void OnDestroy()
@@ -115,6 +111,20 @@ public abstract class Enemy : MonoBehaviour, IPullable
         Agent.isStopped = false;
         Agent.speed = speed;
         Agent.SetDestination(destination);
+    }
+
+    protected void SetFacing(Vector2 direction)
+    {
+        if (direction != Vector2.zero) Facing = DirectionUtility.SnapToEight(direction);
+    }
+
+    void UpdateFacingFromVelocity()
+    {
+        if (IsActing) return;
+        if (Agent.velocity.sqrMagnitude < _minFacingSpeedSqr) return; 
+        if (Vector2.Angle(Agent.velocity, Facing) < _facingThreshold) return;
+        
+        SetFacing(Agent.velocity);
     }
 
     protected virtual bool ShouldDefend()

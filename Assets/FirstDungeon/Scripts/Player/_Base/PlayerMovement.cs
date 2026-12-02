@@ -34,16 +34,9 @@ namespace FirstDungeon.Scripts.PlayerScripts
         {
             if (!Player.Instance.State.IsInBog && Player.Instance.State.IsSafe) SafePosition = Rb.position;
 
-            if (_movementInput != Vector2.zero)
-            {
-                float inputAngle = Mathf.Atan2(_movementInput.y, _movementInput.x);
-                float targetAngle = Mathf.Round(inputAngle / (Mathf.PI / 4)) * (Mathf.PI / 4);
-                
-                _movementDirection = new Vector2(Mathf.Cos(targetAngle), Mathf.Sin(targetAngle));
-                Facing = _movementDirection;
-            }
+            _movementDirection = DirectionUtility.SnapToEight(_movementInput);
             
-            else _movementDirection = Vector2.zero;
+            if (_movementDirection != Vector2.zero) Facing = _movementDirection;
         }
 
         void FixedUpdate()
