@@ -60,6 +60,7 @@ public class Mage : Enemy
             while (CastTimeLeft > 0)
             {
                 CastTimeLeft -= Time.deltaTime;
+                SetFacing((Vector2)Player.Instance.Transform.position - (Vector2)transform.position);
                 yield return null;
             }
 
@@ -88,6 +89,7 @@ public class Mage : Enemy
         Vector2 targetPosition = Player.Instance.Transform.position;
         GameObject explosionTelegraph = Instantiate(_explosionTelegraph, targetPosition, Quaternion.identity);
         CastTimeLeft = Config.SpecialAttackCastTime;
+        SetFacing(targetPosition - (Vector2)transform.position);
         
         try
         {

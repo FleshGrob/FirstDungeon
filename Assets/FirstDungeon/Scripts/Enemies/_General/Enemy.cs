@@ -11,17 +11,25 @@ using Random = UnityEngine.Random;
 
 public abstract class Enemy : MonoBehaviour, IPullable
 {
+    [Header("Layers")]
     [SerializeField] LayerMask _obstacle;
+    [SerializeField] LayerMask _projectileLayer;
+
+    [Header("Prefabs")]
     [SerializeField] GameObject _corpsePrefab;
     [SerializeField] GameObject _energyDropPrefab;
-    [SerializeField] LayerMask _projectileLayer;
+
+    [Header("Debug")]
     [SerializeField] protected bool _isStunned;
-    [SerializeField, Range(23, 44)] float _facingThreshold = 30;
     
-    float _hurtTime = 0.5f;
+    const float HurtTime = 0.5f;
+    const float MinSpeedForFacingSqr = 0.02f;
+    const float FacingConfirmTime = 0.05f;
     float _defenseTimer;
-    float _minFacingSpeedSqr = 0.02f;
+    float _facingChangeTimer;
+    Vector2 _candidateFacing;
     protected bool _canWalk = true;
+    
     
     protected Rigidbody2D _rb;
     protected Collider2D _col;
@@ -120,11 +128,24 @@ public abstract class Enemy : MonoBehaviour, IPullable
 
     void UpdateFacingFromVelocity()
     {
-        if (IsActing) return;
-        if (Agent.velocity.sqrMagnitude < _minFacingSpeedSqr) return; 
-        if (Vector2.Angle(Agent.velocity, Facing) < _facingThreshold) return;
+        if (IsActing || Agent.velocity.sqrMagnitude < MinSpeedForFacingSqr)
+        {
+            _candidateFacing = Facing;
+            return;
+        }
         
-        SetFacing(Agent.velocity);
+        
+        Vector2 snappedDirection = DirectionUtility.SnapToEight(Agent.velocity);
+
+        // A new direction must hold for FacingConfirmTime before it's applied, so directions the agent passes through while turning don't flicker
+        if (_candidateFacing != snappedDirection)
+        {
+            _facingChangeTimer = FacingConfirmTime;
+            _candidateFacing = snappedDirection;
+        }
+        else _facingChangeTimer -= Time.deltaTime;
+        
+        if (_facingChangeTimer <= 0) SetFacing(_candidateFacing);
     }
 
     protected virtual bool ShouldDefend()
@@ -159,7 +180,7 @@ public abstract class Enemy : MonoBehaviour, IPullable
     IEnumerator HurtRoutine()
     {
         _sr.color = Color.red;
-        yield return new WaitForSeconds(_hurtTime);
+        yield return new WaitForSeconds(HurtTime);
         _sr.color = _originalColor;
     }
     
