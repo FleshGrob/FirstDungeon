@@ -55,6 +55,7 @@ public abstract class Enemy : MonoBehaviour, IPullable
     public bool IsShielded { get; private set; }
     public abstract EnemyConfig Config { get; }
     public LayerMask Obstacle => _obstacle;
+    public float DistanceToPlayer => Vector2.Distance(transform.position, Player.Instance.Transform.position);
     
     
     protected virtual void Awake()
@@ -86,6 +87,7 @@ public abstract class Enemy : MonoBehaviour, IPullable
     {
         BasicAttackTimer -= Time.deltaTime;
         SpecialAttackTimer -= Time.deltaTime;
+        _defenseTimer -= Time.deltaTime;
         
         if (_isStunned) return;
         
@@ -121,6 +123,18 @@ public abstract class Enemy : MonoBehaviour, IPullable
         Agent.SetDestination(destination);
     }
 
+    protected void Root()
+    {
+        _canWalk = false;
+        Agent.ResetPath();
+        Agent.velocity = Vector3.zero;
+    }
+
+    protected void UnRoot()
+    {
+        _canWalk = true;
+    }
+
     protected void SetFacing(Vector2 direction)
     {
         if (direction != Vector2.zero) Facing = DirectionUtility.SnapToEight(direction);
@@ -134,7 +148,6 @@ public abstract class Enemy : MonoBehaviour, IPullable
             return;
         }
         
-        
         Vector2 snappedDirection = DirectionUtility.SnapToEight(Agent.velocity);
 
         // A new direction must hold for FacingConfirmTime before it's applied, so directions the agent passes through while turning don't flicker
@@ -147,11 +160,9 @@ public abstract class Enemy : MonoBehaviour, IPullable
         
         if (_facingChangeTimer <= 0) SetFacing(_candidateFacing);
     }
-
+    
     protected virtual bool ShouldDefend()
     {
-        _defenseTimer -= Time.deltaTime;
-            
         if (_defenseTimer > 0) return false;
         
         if (IsActing) return false;
@@ -274,6 +285,10 @@ public abstract class Enemy : MonoBehaviour, IPullable
     public abstract void BasicAttack();
     public abstract void SpecialAttack();
     public abstract void Defense();
+    
+    public virtual bool CanDoBasicAttack() => !IsActing && BasicAttackTimer <= 0 && DistanceToPlayer <= Config.BasicAttackRange;
+    
+    public virtual bool CanDoSpecialAttack() => !IsActing && SpecialAttackTimer <= 0 && DistanceToPlayer <= Config.SpecialAttackRange;
     
     
     

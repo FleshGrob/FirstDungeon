@@ -108,7 +108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _stopLayer:
     serializedVersion: 2
-    m_Bits: 3080
+    m_Bits: 265224
   _damage: 1
   _stunTime: 0.5
   _fireTimer: 2

@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: -4713563851786768580}
   - component: {fileID: 2368258473356826865}
   - component: {fileID: 423999519840901124}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: Barrel
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using FirstDungeon.Scripts.EffectsScripts;
 using FirstDungeon.Scripts.OtherScripts;
 using FirstDungeon.Scripts.PlayerScripts;
 using UnityEngine;
 using UnityEngine.AI;
+using Random = UnityEngine.Random;
 
 public class Mage : Enemy
 {
@@ -21,9 +23,11 @@ public class Mage : Enemy
     
     protected override void Update()
     {
-        if (_isStunned) return;
+        _proximityTimer -= Time.deltaTime;
         
         base.Update();
+        
+        if (_isStunned) return;
         
         if (ShouldEscape())
         {
@@ -46,17 +50,17 @@ public class Mage : Enemy
     public override void Defense()
     {
         if (IsActing) return;
-        StartCoroutine(TeleportRoutine());
+        StartActing(TeleportRoutine());
     }
 
     IEnumerator CastingProjectileRoutine()
     {
-        IsActing = true;
-        _canWalk = false;
-        CastTimeLeft = Config.BasicAttackCastTime;
-        
         try
         {
+            IsActing = true;
+            _canWalk = false;
+            CastTimeLeft = Config.BasicAttackCastTime;
+            
             while (CastTimeLeft > 0)
             {
                 CastTimeLeft -= Time.deltaTime;
@@ -84,15 +88,17 @@ public class Mage : Enemy
     
     IEnumerator CastingExplosionRoutine()
     {
-        IsActing  = true;
-        _canWalk = false;
-        Vector2 targetPosition = Player.Instance.Transform.position;
-        GameObject explosionTelegraph = Instantiate(_explosionTelegraph, targetPosition, Quaternion.identity);
-        CastTimeLeft = Config.SpecialAttackCastTime;
-        SetFacing(targetPosition - (Vector2)transform.position);
+        GameObject explosionTelegraph = null;
         
         try
         {
+            IsActing  = true;
+            _canWalk = false;
+            Vector2 targetPosition = Player.Instance.Transform.position;
+            explosionTelegraph = Instantiate(_explosionTelegraph, targetPosition, Quaternion.identity);
+            CastTimeLeft = Config.SpecialAttackCastTime;
+            SetFacing(targetPosition - (Vector2)transform.position);
+            
             while (CastTimeLeft > 0)
             {
                 CastTimeLeft -= Time.deltaTime;
@@ -115,29 +121,35 @@ public class Mage : Enemy
         _canWalk = false;
         _sr.enabled = false;
         _col.enabled = false;
-        
-        yield return new WaitForSeconds(_config.TeleportCastTime);
-        
-        for (int i = 0; i < _config.TeleportMaxAttempts; i++)
+
+        try
         {
-            Vector2 candidate = (Vector2)transform.position + Random.insideUnitCircle * _config.TeleportRadius;
-            
-            if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit, 0.5f, NavMesh.AllAreas)) continue;
-            if (Vector2.Distance(hit.position, Player.Instance.Transform.position) <= _config.PlayerProximityRadius) continue;
-            if (!RoomCol.OverlapPoint(hit.position)) continue;
-            Agent.Warp(hit.position);
-            break;
+            yield return new WaitForSeconds(_config.TeleportCastTime);
+
+            for (int i = 0; i < _config.TeleportMaxAttempts; i++)
+            {
+                Vector2 candidate = (Vector2)transform.position + Random.insideUnitCircle * _config.TeleportRadius;
+
+                if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit, 0.5f, NavMesh.AllAreas)) continue;
+                if (Vector2.Distance(hit.position, Player.Instance.Transform.position) <=
+                    _config.PlayerProximityRadius) continue;
+                if (!RoomCol.OverlapPoint(hit.position)) continue;
+                Agent.Warp(hit.position);
+                break;
+            }
         }
-        _sr.enabled = true;
-        _col.enabled = true;
-        IsActing = false;
-        _canWalk = true;
+
+        finally
+        {
+            _sr.enabled = true;
+            _col.enabled = true;
+            IsActing = false;
+            _canWalk = true;
+        }
     }
 
     bool ShouldEscape()
     {
-        _proximityTimer -= Time.deltaTime;
-        
         if (_proximityTimer > 0f) return false;
         
         if (IsActing) return false;

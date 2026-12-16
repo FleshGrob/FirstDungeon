@@ -30,7 +30,7 @@ MonoBehaviour:
   SpecialAttackDamage: 1
   SpecialAttackRange: 5
   SpecialAttackDuration: 3
-  DefenseCooldown: 5
+  DefenseCooldown: 10
   ProjectileDetectRadius: 2
   PlayerProximityRadius: 0
   PlayerProximityCooldown: 0

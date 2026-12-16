@@ -9,7 +9,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     
     Enemy _enemy;
     int _hp;
-    int _escapeAttempts = 10;
+    int _escapeAttempts = 15;
    
     public event Action OnDeath;
     public event Action OnHurt;

@@ -32,9 +32,9 @@ public class BogCreature : Enemy
     {
         _teleportTimer -= Time.deltaTime;
         
-        if (_isStunned) return;
-
         base.Update();
+        
+        if (_isStunned) return;
 
         if (_teleportTimer <= 0 && StateMachine.CurrentState is not PatrolState && !IsActing) Teleport();
     }
@@ -46,7 +46,7 @@ public class BogCreature : Enemy
             Vector2 candidate = (Vector2)Player.Instance.Transform.position + Random.insideUnitCircle.normalized * 0.65f; // умножение на сумму коллайдеров игрока и врага. может сломаться, если поменять размеры коллайдеров.
             
             if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit, 0.1f, NavMesh.AllAreas)) continue;
-            if (Physics2D.OverlapCircle(candidate, 0.3f, _enemyLayer) != null) continue; // используется радиус коллайдера твари
+            if (Physics2D.OverlapCircle(hit.position, 0.3f, _enemyLayer) != null) continue; // используется радиус коллайдера твари
             if (!RoomCol.OverlapPoint(hit.position)) continue;
             Agent.Warp(hit.position);
             _teleportTimer = _config.TeleportCooldown;

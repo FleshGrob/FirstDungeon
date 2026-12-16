@@ -197,11 +197,11 @@ MonoBehaviour:
   _obstacle:
     serializedVersion: 2
     m_Bits: 2048
-  _corpsePrefab: {fileID: 7916618716441528893, guid: 6634b130323394f0a9239feb031c41a9, type: 3}
-  _energyDropPrefab: {fileID: 892001916977436885, guid: d1b842ab646994e7aa49d6d0e1d59587, type: 3}
   _projectileLayer:
     serializedVersion: 2
-    m_Bits: 384
+    m_Bits: 128
+  _corpsePrefab: {fileID: 7916618716441528893, guid: 6634b130323394f0a9239feb031c41a9, type: 3}
+  _energyDropPrefab: {fileID: 892001916977436885, guid: d1b842ab646994e7aa49d6d0e1d59587, type: 3}
   _isStunned: 0
   _config: {fileID: 11400000, guid: 3dbb3583589b540a9b5a3d7e7a837cc3, type: 2}
   _projectilePrefab: {fileID: 6573088619858482115, guid: 167a415fab89c4c5886c8bf1b5a18417, type: 3}

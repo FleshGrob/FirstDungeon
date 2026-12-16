@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 1680621135720064864}
   - component: {fileID: 4185456831301540275}
   - component: {fileID: 3787634671704022195}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: ExpBarrel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
