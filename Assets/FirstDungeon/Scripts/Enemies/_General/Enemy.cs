@@ -36,7 +36,7 @@ public abstract class Enemy : MonoBehaviour, IPullable
     protected SpriteRenderer _sr;
     protected Coroutine _pullRoutine;
     protected IEnumerator _actingEnumerator;
-    EnemyHealth _health;
+    protected EnemyHealth _health;
     Color _originalColor;
 
     

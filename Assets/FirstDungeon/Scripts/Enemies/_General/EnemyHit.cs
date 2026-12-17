@@ -17,7 +17,7 @@ public class EnemyHit : MonoBehaviour
         Damage damage = new Damage
         {
             Amount = _damage,
-            StunDuration =  _stunTime,
+            StunDuration = _stunTime,
         };
         damageable.TakeDamage(damage);
     }

@@ -24,8 +24,8 @@ MonoBehaviour:
   BasicAttackDamage: 1
   BasicAttackRange: 1
   BasicAttackDuration: 5
-  SpecialAttackCooldownMin: 8
-  SpecialAttackCooldownMax: 10
+  SpecialAttackCooldownMin: 3
+  SpecialAttackCooldownMax: 3
   SpecialAttackCastTime: 1.5
   SpecialAttackDamage: 1
   SpecialAttackRange: 10
@@ -35,3 +35,4 @@ MonoBehaviour:
   PlayerProximityRadius: 0
   PlayerProximityCooldown: 0
   DefenseDuration: 2
+  SpecialAttackSpeed: 10

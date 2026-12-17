@@ -51,7 +51,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         return damage.Amount;
     }
 
-    void BackToSafe()
+    public void BackToSafe()
     {
         for (int i = 0; i < _escapeAttempts; i++)
         {
