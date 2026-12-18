@@ -30,7 +30,7 @@ namespace FirstDungeon.Scripts.Enemies.General.EnemyStates
             if (dist <= _enemy.Config.AggroRadius)
             {
                 RaycastHit2D hit = Physics2D.Linecast(_enemy.transform.position,
-                    Player.Instance.Transform.position, _enemy.Obstacle);
+                    Player.Instance.Transform.position, _enemy.AggroObstacle);
                 if (hit.collider == null)
                 {
                     _enemy.StateMachine.ChangeState(new CombatState(_enemy));

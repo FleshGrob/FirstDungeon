@@ -16,6 +16,7 @@ namespace FirstDungeon.Scripts.PlayerScripts
         public Vector2 MovementInputRaw => _movementInput;
         public Vector2 Facing { get; private set; } = Vector2.down;
         public Rigidbody2D Rb { get; private set; }
+        public CircleCollider2D Col { get; private set; }
         public Vector2 SafePosition { get; private set; }
         public MovingPlatform Platform { get; private set; } 
         
@@ -23,6 +24,7 @@ namespace FirstDungeon.Scripts.PlayerScripts
         void Awake()
         {
             Rb = GetComponent<Rigidbody2D>();
+            Col = GetComponent<CircleCollider2D>();
         }
 
         void Start()

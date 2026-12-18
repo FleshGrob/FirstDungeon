@@ -12,7 +12,7 @@ using Random = UnityEngine.Random;
 public abstract class Enemy : MonoBehaviour, IPullable
 {
     [Header("Layers")]
-    [SerializeField] LayerMask _obstacle;
+    [SerializeField] LayerMask _aggroObstacle;
     [SerializeField] LayerMask _projectileLayer;
 
     [Header("Prefabs")]
@@ -32,7 +32,7 @@ public abstract class Enemy : MonoBehaviour, IPullable
     
     
     protected Rigidbody2D _rb;
-    protected Collider2D _col;
+    protected CircleCollider2D _col;
     protected SpriteRenderer _sr;
     protected Coroutine _pullRoutine;
     protected IEnumerator _actingEnumerator;
@@ -54,7 +54,7 @@ public abstract class Enemy : MonoBehaviour, IPullable
     public Transform PullTransform { get; private set; }
     public bool IsShielded { get; private set; }
     public abstract EnemyConfig Config { get; }
-    public LayerMask Obstacle => _obstacle;
+    public LayerMask AggroObstacle => _aggroObstacle;
     public float DistanceToPlayer => Vector2.Distance(transform.position, Player.Instance.Transform.position);
     
     
@@ -63,7 +63,7 @@ public abstract class Enemy : MonoBehaviour, IPullable
         PullTransform = transform;
         
         _rb = GetComponent<Rigidbody2D>();
-        _col = GetComponent<Collider2D>();
+        _col = GetComponent<CircleCollider2D>();
         _sr  = GetComponent<SpriteRenderer>();
         _health = GetComponent<EnemyHealth>();
         Agent = GetComponent<NavMeshAgent>();

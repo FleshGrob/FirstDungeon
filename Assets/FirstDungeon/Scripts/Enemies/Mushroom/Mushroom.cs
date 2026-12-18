@@ -69,6 +69,7 @@ public class Mushroom : Enemy
         {
             IsActing = true;
             Root();
+            // Transform is moved manually during the flight; the agent would overwrite it
             Agent.updatePosition = false;
             SetFacing((Vector2)Player.Instance.Transform.position - (Vector2)transform.position);
             Vector2 target = GetTargetPoint(Player.Instance.Transform.position - transform.position);
@@ -85,7 +86,8 @@ public class Mushroom : Enemy
             _col.enabled = false;
             _specialAttackCollider.SetActive(true);
             
-            while (distance > FlyingOffset)
+            // Not 0: float rounding when writing position through the parent transform never reaches the exact target
+            while (distance > FlyingOffset) 
             {
                 distance = Vector2.Distance(transform.position, target);
             
@@ -129,6 +131,7 @@ public class Mushroom : Enemy
         
         float distanceToPlayer = Vector2.Distance(transform.position, Player.Instance.Transform.position);
         float distanceToTarget = Vector2.Distance(transform.position, targetPoint);
+        // Sum of mushroom and player radii: the dash is worth it if the bodies at least touch
         bool isPlayerReachable = distanceToPlayer - distanceToTarget <= ContactDistance;
            
         return isPlayerReachable;

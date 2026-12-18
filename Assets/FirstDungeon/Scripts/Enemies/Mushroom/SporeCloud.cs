@@ -7,6 +7,7 @@ public class SporeCloud : MonoBehaviour
     [SerializeField] MushroomConfig _config;
     [SerializeField] float _damageCooldown;
     
+    // Single target: Contact Capture Layers are limited to Player
     IDamageable _damageableTarget;
     float _damageTimer;
 

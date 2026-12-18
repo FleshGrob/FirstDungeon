@@ -17,6 +17,7 @@ public class BogCreature : Enemy
     GameObject _acidBeam;
     SpriteRenderer _acidBeamSr;
     float _teleportTimer;
+    float _colliderRadius;
     
     public override EnemyConfig Config => _config;
 
@@ -26,6 +27,7 @@ public class BogCreature : Enemy
         base.Awake();
         _acidBeam =  transform.GetChild(0).gameObject;
         _acidBeamSr = _acidBeam.GetComponent<SpriteRenderer>();
+        _colliderRadius = _col.radius;
     }
     
     protected override void Update()
@@ -43,10 +45,11 @@ public class BogCreature : Enemy
     {
         for (int i = 0; i < _config.TeleportMaxAttempts; i++)
         {
-            Vector2 candidate = (Vector2)Player.Instance.Transform.position + Random.insideUnitCircle.normalized * 0.65f; // умножение на сумму коллайдеров игрока и врага. может сломаться, если поменять размеры коллайдеров.
+            
+            Vector2 candidate = (Vector2)Player.Instance.Transform.position + Random.insideUnitCircle.normalized * (Player.Instance.Movement.Col.radius + _col.radius); 
             
             if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit, 0.1f, NavMesh.AllAreas)) continue;
-            if (Physics2D.OverlapCircle(hit.position, 0.3f, _enemyLayer) != null) continue; // используется радиус коллайдера твари
+            if (Physics2D.OverlapCircle(hit.position, _colliderRadius, _enemyLayer) != null) continue; 
             if (!RoomCol.OverlapPoint(hit.position)) continue;
             Agent.Warp(hit.position);
             _teleportTimer = _config.TeleportCooldown;
