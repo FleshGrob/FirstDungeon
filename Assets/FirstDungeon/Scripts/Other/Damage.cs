@@ -5,7 +5,10 @@ public struct Damage
         Normal,
         Trap,
         GroundHazard,
-        Bog
+        Bog,
+        Ground,
+        Melee,
+        Ram
     }
 
     public int Amount;

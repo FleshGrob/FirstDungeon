@@ -9,7 +9,7 @@ using UnityEngine.AI;
 using Random = UnityEngine.Random;
 
 
-public abstract class Enemy : MonoBehaviour, IPullable
+public abstract class Enemy : MonoBehaviour
 {
     [Header("Layers")]
     [SerializeField] LayerMask _aggroObstacle;
@@ -29,12 +29,11 @@ public abstract class Enemy : MonoBehaviour, IPullable
     float _facingChangeTimer;
     Vector2 _candidateFacing;
     protected bool _canWalk = true;
-    
+    Pullable _pullable;
     
     protected Rigidbody2D _rb;
     protected CircleCollider2D _col;
     protected SpriteRenderer _sr;
-    protected Coroutine _pullRoutine;
     protected IEnumerator _actingEnumerator;
     protected EnemyHealth _health;
     Color _originalColor;
@@ -47,11 +46,10 @@ public abstract class Enemy : MonoBehaviour, IPullable
     public NavMeshAgent Agent { get; private set; }
     public Vector2 Facing { get; private set; } = Vector2.down;
     public GameObject Room { get; private set; }
-    public bool IsInAir { get; private set; }
+    public bool IsInAir => _pullable != null && _pullable.IsInAir;
     public bool IsActing { get; protected set; }
     public float CastTimeLeft  { get; protected set; }
     public Collider2D RoomCol { get; protected set; }
-    public Transform PullTransform { get; private set; }
     public bool IsShielded { get; private set; }
     public abstract EnemyConfig Config { get; }
     public LayerMask AggroObstacle => _aggroObstacle;
@@ -60,12 +58,11 @@ public abstract class Enemy : MonoBehaviour, IPullable
     
     protected virtual void Awake()
     {
-        PullTransform = transform;
-        
         _rb = GetComponent<Rigidbody2D>();
         _col = GetComponent<CircleCollider2D>();
         _sr  = GetComponent<SpriteRenderer>();
         _health = GetComponent<EnemyHealth>();
+        _pullable  = GetComponent<Pullable>();
         Agent = GetComponent<NavMeshAgent>();
         StateMachine = new EnemyStateMachine();
         Agent.updateRotation = false;  
@@ -81,6 +78,11 @@ public abstract class Enemy : MonoBehaviour, IPullable
 
         _health.OnHurt += Hurt;
         _health.OnDeath += Die;
+        if (_pullable != null)
+        {
+            _pullable.OnPullStarted += OnPullStarted;
+            _pullable.OnPullEnded += OnPullEnded;
+        }
     }
 
     protected virtual void Update()
@@ -112,6 +114,11 @@ public abstract class Enemy : MonoBehaviour, IPullable
     {
         _health.OnHurt -= Hurt;
         _health.OnDeath -= Die;
+        if (_pullable != null)
+        {
+            _pullable.OnPullStarted -= OnPullStarted;
+            _pullable.OnPullEnded -= OnPullEnded;
+        }
     }
 
     public void Move(Vector2 destination, float speed)
@@ -202,6 +209,7 @@ public abstract class Enemy : MonoBehaviour, IPullable
         if (value)
         {
             _isStunned = true;
+            Root();
             Agent.enabled = false;
             StopActing();
         }
@@ -209,7 +217,16 @@ public abstract class Enemy : MonoBehaviour, IPullable
         {
             _isStunned = false;
             Agent.enabled = true;
+            UnRoot();
         }
+    }
+    
+    void OnPullStarted() => SetStunned(true);
+    void OnPullEnded() => SetStunned(false);
+    
+    public void CancelPulling()
+    {
+        if (_pullable != null) _pullable.CancelPulling();
     }
     
     protected void StartActing(IEnumerator routine)
@@ -225,49 +242,6 @@ public abstract class Enemy : MonoBehaviour, IPullable
         StopCoroutine(_actingEnumerator);
         (_actingEnumerator as IDisposable)?.Dispose();
         _actingEnumerator = null;
-    }
-    
-    public void Pull(Vector2 frogPosition, float speed, float offset)
-    {
-        _pullRoutine = StartCoroutine(PullingRoutine(frogPosition, speed, offset));
-    }
-
-    IEnumerator PullingRoutine(Vector2 frogPosition, float speed, float offset)
-    {
-        SetStunned(true);
-        IsInAir = true;
-        _rb.bodyType = RigidbodyType2D.Dynamic;
-            
-        float distance = Vector2.Distance(_rb.position, frogPosition);
-            
-        while (distance > offset)
-        {
-            distance = Vector2.Distance(_rb.position, frogPosition);
-            
-            Vector2 newPosition = Vector2.MoveTowards(_rb.position, frogPosition, speed * Time.fixedDeltaTime);
-        
-            _rb.MovePosition(newPosition);
-            
-            yield return new WaitForFixedUpdate();
-        }
-
-        _rb.linearVelocity = Vector2.zero;
-        _rb.bodyType = RigidbodyType2D.Kinematic;
-        IsInAir = false;
-        SetStunned(false);
-    }
-
-    public void CancelPulling()
-    {
-        if (_pullRoutine != null)
-        { 
-            StopCoroutine(_pullRoutine);
-            _rb.linearVelocity = Vector2.zero;
-            _rb.bodyType = RigidbodyType2D.Kinematic;
-            IsInAir = false;
-            SetStunned(false);
-            _pullRoutine = null;
-        }
     }
     
     void Die()

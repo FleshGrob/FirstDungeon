@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4180855487874392337}
   - component: {fileID: 5603802235832591124}
   - component: {fileID: 7767679687652726148}
+  - component: {fileID: 5890171598735486086}
   m_Layer: 6
   m_Name: BogCreature
   m_TagString: Untagged
@@ -229,6 +230,18 @@ MonoBehaviour:
     m_Bits: 264264
   _anglesPerSecond: 20
   _rootAttack: {fileID: 4073532583376251532}
+--- !u!114 &5890171598735486086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1287508921480452703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f2024453ea964f7691b46a83ff046dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pullable
 --- !u!1 &3197425050654333594
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,5 +1,6 @@
 
 using System.Collections;
+using System.Collections.Generic;
 using FirstDungeon.Scripts.Managers;
 using FirstDungeon.Scripts.PlayerScripts;
 using UnityEngine;
@@ -48,7 +49,7 @@ public class FrogForm : MonoBehaviour
     public bool IsFlying => _currentState == HookingState.Flying;
     HookingState _currentState;
     Coroutine _hookingRoutine;
-    IPullable _pullable;
+    Pullable _pullable;
     Transform _targetTransform;
     GameObject _punch;
     
@@ -162,9 +163,13 @@ public class FrogForm : MonoBehaviour
             
             hookHit = Physics2D.Raycast(_rb.position, Player.Instance.Movement.Facing, length, _includedLayers);
             
+            RaycastHit2D[] hookHits = Physics2D.RaycastAll(_rb.position, Player.Instance.Movement.Facing, length, _includedLayers);
+            
+            
+            
             if (hookHit.collider != null)
             {
-                _pullable = hookHit.collider.GetComponent<IPullable>();
+                _pullable = hookHit.collider.GetComponent<Pullable>();
                 hookAnchor = hookHit.collider.GetComponent<HookAnchor>();
             }
             

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1398004664553839459}
   - component: {fileID: 1720389258534503542}
   - component: {fileID: 125262438895203445}
+  - component: {fileID: 4388521363344356671}
   m_Layer: 6
   m_Name: Mage
   m_TagString: Untagged
@@ -221,6 +222,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _escapeRadius: 1
+--- !u!114 &4388521363344356671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1997154106570283397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f2024453ea964f7691b46a83ff046dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pullable
 --- !u!1 &6494672377723848024
 GameObject:
   m_ObjectHideFlags: 0

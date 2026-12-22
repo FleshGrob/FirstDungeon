@@ -34,6 +34,9 @@ namespace FirstDungeon.Scripts.PlayerScripts
                     Player.Instance.Movement.BackToSafe();
                     Player.Instance.FrogShape.StopHooking();
                     break;
+                case Damage.Type.Ground:
+                    if (Player.Instance.State.IsInAir) return 0;
+                    break;
             }
             
             CurrentHealth -= damage.Amount;

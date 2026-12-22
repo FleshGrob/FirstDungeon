@@ -2,13 +2,16 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class Pullable : MonoBehaviour, IPullable
+public class Pullable : MonoBehaviour
 {
     Coroutine _pullRoutine;
     
     public Transform PullTransform { get; private set; }
     public Rigidbody2D Rb { get; private set; }
     public bool IsInAir { get; private set; }
+    
+    public event Action OnPullStarted;
+    public event Action OnPullEnded;
     
     void Awake()
     {
@@ -23,6 +26,7 @@ public class Pullable : MonoBehaviour, IPullable
 
     IEnumerator PullingRoutine(Vector2 frogPosition, float speed, float offset)
     {
+        OnPullStarted?.Invoke();
         Rb.bodyType = RigidbodyType2D.Dynamic;
         IsInAir = true;
             
@@ -42,6 +46,8 @@ public class Pullable : MonoBehaviour, IPullable
         Rb.linearVelocity = Vector2.zero;
         IsInAir  = false;
         Rb.bodyType = RigidbodyType2D.Kinematic;
+        _pullRoutine = null;
+        OnPullEnded?.Invoke();
     }
 
     public void CancelPulling()
@@ -53,6 +59,7 @@ public class Pullable : MonoBehaviour, IPullable
             IsInAir  = false;
             Rb.bodyType = RigidbodyType2D.Kinematic;
             _pullRoutine = null;
+            OnPullEnded?.Invoke();
         }
     }
 }
