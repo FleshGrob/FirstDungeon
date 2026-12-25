@@ -2,20 +2,21 @@ using System.Collections.Generic;
 using FirstDungeon.Scripts.OtherScripts;
 using UnityEngine;
 
-public class FrogPunch : MonoBehaviour
+public class DamageOnce : MonoBehaviour
 {
+    [SerializeField] float _stunTime;
     [SerializeField] int _damage;
-    [SerializeField] float _punchTime;
-    
+    [SerializeField] Damage.Type _damageType;
+        
     readonly List<IDamageable> _damageables = new();
 
-    
-    void Start()
+
+    void OnDisable()
     {
-        Destroy(gameObject, _punchTime);
+        _damageables.Clear();
     }
 
-    void OnTriggerStay2D(Collider2D other)
+    void OnTriggerEnter2D (Collider2D other)
     {
         IDamageable damageable = other.GetComponent<IDamageable>();
             
@@ -27,6 +28,8 @@ public class FrogPunch : MonoBehaviour
         Damage damage = new Damage
         {
             Amount = _damage,
+            StunDuration = _stunTime,
+            DamageType = _damageType
         };
         damageable.TakeDamage(damage);
     }

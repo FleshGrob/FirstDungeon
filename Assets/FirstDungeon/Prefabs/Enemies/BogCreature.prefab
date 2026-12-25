@@ -214,7 +214,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BogCreature
   _aggroObstacle:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 2048
   _projectileLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -656,18 +656,6 @@ PrefabInstance:
     - target: {fileID: 4232538051960863606, guid: 1f487903f36cd47ac81fb26a82830f58, type: 3}
       propertyPath: m_Name
       value: rootAttack
-      objectReference: {fileID: 0}
-    - target: {fileID: 4232538051960863606, guid: 1f487903f36cd47ac81fb26a82830f58, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5550029123120795732, guid: 1f487903f36cd47ac81fb26a82830f58, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.3333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 5550029123120795732, guid: 1f487903f36cd47ac81fb26a82830f58, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.20000002
       objectReference: {fileID: 0}
     - target: {fileID: 5550029123120795732, guid: 1f487903f36cd47ac81fb26a82830f58, type: 3}
       propertyPath: m_LocalPosition.x

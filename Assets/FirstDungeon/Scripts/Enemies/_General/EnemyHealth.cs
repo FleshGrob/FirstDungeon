@@ -7,20 +7,20 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 {
     [SerializeField] float _escapeRadius;
     
-    Enemy _enemy;
+    protected Enemy _enemy;
     int _hp;
     int _escapeAttempts = 15;
    
     public event Action OnDeath;
     public event Action OnHurt;
 
-    void Awake()
+    protected virtual void Awake()
     {
         _enemy = GetComponent<Enemy>();
         _hp = _enemy.Config.Hp;
     }
 
-    public int TakeDamage(Damage damage)
+    public virtual int TakeDamage(Damage damage)
     {
         if (damage.DamageType == Damage.Type.Normal)
         {

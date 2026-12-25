@@ -12,14 +12,14 @@ GameObject:
   - component: {fileID: 6171853582446935339}
   - component: {fileID: 4885823212282672334}
   - component: {fileID: 2887860997394321290}
-  - component: {fileID: 7095174250462889703}
+  - component: {fileID: -6961654338863229587}
   m_Layer: 8
   m_Name: rootAttack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5550029123120795732
 Transform:
   m_ObjectHideFlags: 0
@@ -134,10 +134,10 @@ BoxCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 523255
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -167,7 +167,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &7095174250462889703
+--- !u!114 &-6961654338863229587
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -176,9 +176,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 4232538051960863606}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f5cdc13a866f4459b89b461eface0d5, type: 3}
+  m_Script: {fileID: 11500000, guid: 7c471e7e7ccf245589f74a4be38c6ff3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyHit
-  _damage: 1
-  _stunTime: 0
-  _hitDuration: 1
+  m_EditorClassIdentifier: Assembly-CSharp::DamageOverTime
+  _damageAmount: 1
+  _stunDuration: 0
+  _damageType: 0
+  _damageCooldown: 0.5

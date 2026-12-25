@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5257338462183595620}
   - component: {fileID: 1584010098699070203}
   - component: {fileID: 3715064188102289305}
-  - component: {fileID: 7523481671279786108}
+  - component: {fileID: -5431258731514939797}
   m_Layer: 0
   m_Name: SporeCloud
   m_TagString: Untagged
@@ -157,7 +157,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &7523481671279786108
+--- !u!114 &-5431258731514939797
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -166,8 +166,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 5771590617002976790}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 365297cbc9e0b4c2f9a979a0de531277, type: 3}
+  m_Script: {fileID: 11500000, guid: 7c471e7e7ccf245589f74a4be38c6ff3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SporeCloud
-  _config: {fileID: 11400000, guid: 464a991c9ce634aeb96d2b6a13c2de5f, type: 2}
-  _damageCooldown: 1
+  m_EditorClassIdentifier: Assembly-CSharp::DamageOverTime
+  _damageAmount: 1
+  _stunDuration: 0
+  _damageType: 0
+  _damageCooldown: 0.5

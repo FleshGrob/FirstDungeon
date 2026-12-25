@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using FirstDungeon.Scripts.EffectsScripts;
 using FirstDungeon.Scripts.OtherScripts;
 using FirstDungeon.Scripts.PlayerScripts;
 using UnityEngine;
@@ -11,7 +10,7 @@ public class Mage : Enemy
 {
     [SerializeField] MageConfig _config;
     [SerializeField] Projectile _projectilePrefab;
-    [SerializeField] Explosion _explosionPrefab;
+    [SerializeField] GameObject _explosionPrefab;
     [SerializeField] GameObject _explosionTelegraph;
     
     
@@ -93,10 +92,10 @@ public class Mage : Enemy
         try
         {
             IsActing  = true;
-            _canWalk = false;
+            Root();
             Vector2 targetPosition = Player.Instance.Transform.position;
             explosionTelegraph = Instantiate(_explosionTelegraph, targetPosition, Quaternion.identity);
-            CastTimeLeft = Config.SpecialAttackCastTime;
+            CastTimeLeft = _config.SpecialAttackCastTime;
             SetFacing(targetPosition - (Vector2)transform.position);
             
             while (CastTimeLeft > 0)
@@ -105,13 +104,14 @@ public class Mage : Enemy
                 yield return null;
             }
 
-            Instantiate(_explosionPrefab, targetPosition, Quaternion.identity);
+            GameObject explosion = Instantiate(_explosionPrefab, targetPosition, Quaternion.identity);
+            Destroy(explosion, _config.SpecialAttackDuration);
         }
         finally
         {
             Destroy(explosionTelegraph);
             IsActing = false;
-            _canWalk = true;
+            UnRoot();
         }
     }
 

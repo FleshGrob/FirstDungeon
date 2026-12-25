@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd6a5f66ade2f48398297a0e364342c9, type: 3}
+  m_Name: MurlocConfig
+  m_EditorClassIdentifier: Assembly-CSharp::MurlocConfig
+  Hp: 0
+  PatrolRadius: 0
+  PatrolIdleTimeMin: 0
+  PatrolIdleTimeMax: 0
+  PatrolMoveSpeed: 0
+  AggroRadius: 0
+  ChaseMoveSpeed: 0
+  BasicAttackCooldown: 0
+  BasicAttackCastTime: 0
+  BasicAttackDamage: 0
+  BasicAttackRange: 0
+  BasicAttackDuration: 0
+  SpecialAttackCooldownMin: 0
+  SpecialAttackCooldownMax: 0
+  SpecialAttackCastTime: 0
+  SpecialAttackDamage: 0
+  SpecialAttackRange: 0
+  SpecialAttackDuration: 0
+  DefenseCooldown: 0
+  ProjectileDetectRadius: 0
+  PlayerProximityRadius: 0
+  PlayerProximityCooldown: 0

@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 3984468846674397631}
   - component: {fileID: 19982857315366309}
   - component: {fileID: 7902367961127492465}
-  - component: {fileID: 7927504742970627909}
   - component: {fileID: 7301893290244401182}
+  - component: {fileID: 6045152881594587698}
   m_Layer: 8
   m_Name: MageExplosion
   m_TagString: Untagged
@@ -140,20 +140,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &7927504742970627909
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2303015077701002139}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b95debd3bc9a24fc49298c8d50088163, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _stunTime: 1
-  _explosionDamage: 1
 --- !u!50 &7301893290244401182
 Rigidbody2D:
   serializedVersion: 5
@@ -181,3 +167,18 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &6045152881594587698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2303015077701002139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79ad39266bb2c4a96a9292572fba97ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageOnce
+  _stunTime: 1
+  _damage: 1
+  _damageType: 0

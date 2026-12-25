@@ -205,7 +205,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e5d85bad3a10436db8273c169f5b77c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _explosion: {fileID: 7927504742970627909, guid: feb348bd346434a38b072e209ad76c46, type: 3}
+  _explosion: {fileID: 2303015077701002139, guid: feb348bd346434a38b072e209ad76c46, type: 3}
+  _explosionTime: 0.5
 --- !u!114 &3787634671704022195
 MonoBehaviour:
   m_ObjectHideFlags: 0

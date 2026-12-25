@@ -1,12 +1,12 @@
 using FirstDungeon.Scripts.OtherScripts;
-using FirstDungeon.Scripts.EffectsScripts;
 using UnityEngine;
 
 namespace FirstDungeon.Scripts.ObjectsScripts
 {
     public class ExpBarrel : MonoBehaviour, IDamageable
     {
-        [SerializeField] Explosion _explosion;
+        [SerializeField] GameObject _explosion;
+        [SerializeField] float _explosionTime;
         Pullable _pullable;
 
 
@@ -19,7 +19,8 @@ namespace FirstDungeon.Scripts.ObjectsScripts
         {
             if ((damage.DamageType == Damage.Type.Bog || damage.DamageType == Damage.Type.GroundHazard) && _pullable.IsInAir) return 0;
             
-            Instantiate(_explosion, transform.position, transform.rotation);
+            GameObject explosion = Instantiate(_explosion, transform.position, transform.rotation);
+            Destroy(explosion, _explosionTime);
             Destroy(gameObject);
             return damage.Amount;
         }

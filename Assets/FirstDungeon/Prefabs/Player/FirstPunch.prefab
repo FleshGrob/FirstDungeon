@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3920144137688082448}
   - component: {fileID: 3726849387743807856}
   - component: {fileID: 7731309583587440340}
-  - component: {fileID: 8369298334965748606}
+  - component: {fileID: 3167933333315395652}
   m_Layer: 7
   m_Name: FirstPunch
   m_TagString: Untagged
@@ -167,7 +167,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &8369298334965748606
+--- !u!114 &3167933333315395652
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -176,8 +176,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8199663038025160806}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3123d197e8d5a4517806984cdd649386, type: 3}
+  m_Script: {fileID: 11500000, guid: 79ad39266bb2c4a96a9292572fba97ad, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FrogPunch
-  _damage: 2
-  _punchTime: 0.2
+  m_EditorClassIdentifier: Assembly-CSharp::DamageOnce
+  _stunTime: 0
+  _damage: 3
+  _damageType: 5

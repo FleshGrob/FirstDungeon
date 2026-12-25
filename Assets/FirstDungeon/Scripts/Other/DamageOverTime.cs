@@ -1,20 +1,22 @@
-using System;
 using FirstDungeon.Scripts.OtherScripts;
 using UnityEngine;
 
-public class SporeCloud : MonoBehaviour
+public class DamageOverTime : MonoBehaviour
 {
-    [SerializeField] MushroomConfig _config;
+    [SerializeField] int _damageAmount;
+    [SerializeField] float _stunDuration;
+    [SerializeField] Damage.Type _damageType;
     [SerializeField] float _damageCooldown;
     
-    // Single target: Contact Capture Layers are limited to Player
+    // Single target: every prefab with this component must limit Contact Capture Layers to Player
     IDamageable _damageableTarget;
     float _damageTimer;
 
 
-    void Awake()
+    void OnDisable()
     {
-        Destroy(gameObject, _config.BasicAttackDuration);
+        _damageableTarget = null;
+        _damageTimer = 0f;
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -32,9 +34,9 @@ public class SporeCloud : MonoBehaviour
         
         Damage damage = new Damage
         {
-            Amount = _config.BasicAttackDamage,
-            StunDuration = 0,
-            DamageType = Damage.Type.Normal
+            Amount = _damageAmount,
+            StunDuration = _stunDuration,
+            DamageType = _damageType
         };
         
         _damageableTarget.TakeDamage(damage);
@@ -44,7 +46,8 @@ public class SporeCloud : MonoBehaviour
     void OnTriggerExit2D(Collider2D other)
     {
         IDamageable damageable = other.GetComponent<IDamageable>();
-            
+        
+        if (damageable != _damageableTarget) return;
         if (damageable == null) return;
         _damageableTarget = null;
     }

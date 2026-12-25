@@ -317,7 +317,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Mushroom
   _aggroObstacle:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 2048
   _projectileLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -353,7 +353,7 @@ GameObject:
   - component: {fileID: 5466701534214138231}
   - component: {fileID: 1621281870128987201}
   - component: {fileID: 8911052389340005884}
-  - component: {fileID: 1769339962377789878}
+  - component: {fileID: 1742545882153983028}
   m_Layer: 0
   m_Name: FlightCollider
   m_TagString: Untagged
@@ -481,7 +481,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &1769339962377789878
+--- !u!114 &1742545882153983028
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -490,12 +490,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 6715585929566138467}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f5cdc13a866f4459b89b461eface0d5, type: 3}
+  m_Script: {fileID: 11500000, guid: 7c471e7e7ccf245589f74a4be38c6ff3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyHit
-  _damage: 1
-  _stunTime: 0.5
-  _hitDuration: 0
+  m_EditorClassIdentifier: Assembly-CSharp::DamageOverTime
+  _damageAmount: 1
+  _stunDuration: 1
+  _damageType: 0
+  _damageCooldown: 1
 --- !u!1 &8279031209118590278
 GameObject:
   m_ObjectHideFlags: 0

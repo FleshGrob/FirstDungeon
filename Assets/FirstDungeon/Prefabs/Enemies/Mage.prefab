@@ -198,7 +198,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _aggroObstacle:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 2048
   _projectileLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -207,7 +207,7 @@ MonoBehaviour:
   _isStunned: 0
   _config: {fileID: 11400000, guid: 3dbb3583589b540a9b5a3d7e7a837cc3, type: 2}
   _projectilePrefab: {fileID: 6573088619858482115, guid: 167a415fab89c4c5886c8bf1b5a18417, type: 3}
-  _explosionPrefab: {fileID: 7927504742970627909, guid: 8a60a125b718f4bc59860e8a3fba8fb5, type: 3}
+  _explosionPrefab: {fileID: 2303015077701002139, guid: 8a60a125b718f4bc59860e8a3fba8fb5, type: 3}
   _explosionTelegraph: {fileID: 6213006070625968946, guid: 4ab205280edac4079b6021286c05a8c4, type: 3}
 --- !u!114 &125262438895203445
 MonoBehaviour:

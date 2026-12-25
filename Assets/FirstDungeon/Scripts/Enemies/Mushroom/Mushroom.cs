@@ -42,6 +42,7 @@ public class Mushroom : Enemy
             IsActing = true;
             Root();
             CastTimeLeft = _config.BasicAttackCastTime;
+            GameObject sporeCloud;
 
             while (CastTimeLeft > 0)
             {
@@ -49,7 +50,8 @@ public class Mushroom : Enemy
                 SetFacing((Vector2)Player.Instance.Transform.position - (Vector2)transform.position);
                 yield return null;
             }
-            Instantiate(_basicAttackPrefab, AttackPosition, Quaternion.identity);
+            sporeCloud = Instantiate(_basicAttackPrefab, AttackPosition, Quaternion.identity);
+            Destroy(sporeCloud, _config.BasicAttackDuration);
         }
         finally
         {

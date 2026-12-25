@@ -1,6 +1,4 @@
-
 using System.Collections;
-using System.Collections.Generic;
 using FirstDungeon.Scripts.Managers;
 using FirstDungeon.Scripts.PlayerScripts;
 using UnityEngine;
@@ -12,13 +10,15 @@ public class FrogForm : MonoBehaviour
         Idle,
         Hooking,
         Flying,
-        Pulling
+        Pulling,
+        Retracting
     }
     
     [SerializeField] Sprite _frogSprite;
     
     [Header("Hook")]
     [SerializeField] GameObject _frogTongue;
+    [SerializeField] GameObject _ramHitBox;
     [SerializeField] LayerMask _includedLayers;
     [SerializeField] float _hookingTime;
     [SerializeField] float _hookRange;
@@ -35,6 +35,7 @@ public class FrogForm : MonoBehaviour
     [SerializeField] float _punchCooldown;
     [SerializeField] float _punchSeriesCooldown;
     [SerializeField] float _seriesActivityTime;
+    [SerializeField] float _punchDuration;
     
     float _punchTimer;
     float _seriesActivityTimer;
@@ -119,20 +120,25 @@ public class FrogForm : MonoBehaviour
     void Attack()
     {
         if (!Player.Instance.State.CanDo(PlayerState.PlayerAction.Attack)) return;
-        
         if (_punchTimer > 0) return;
+
+        GameObject prefab;
+
         if (_seriesActivityTimer > 0)
         {
-            _punch = Instantiate(_secondPunchPrefab, PunchSpawnPosition, Quaternion.FromToRotation(Vector2.up, Direction));
+            prefab = _secondPunchPrefab;
             _punchTimer = _punchSeriesCooldown;
             _seriesActivityTimer = 0;
-            return;
         }
-        
-        _punch = Instantiate(_firstPunchPrefab, PunchSpawnPosition, Quaternion.FromToRotation(Vector2.up, Direction));
-        _punchTimer = _punchCooldown;
-        _seriesActivityTimer = _seriesActivityTime;
-        
+        else
+        {
+            prefab = _firstPunchPrefab;
+            _punchTimer = _punchCooldown;
+            _seriesActivityTimer = _seriesActivityTime;
+        }
+
+        _punch = Instantiate(prefab, PunchSpawnPosition, Quaternion.FromToRotation(Vector2.up, Direction));
+        Destroy(_punch.gameObject, _punchDuration);
     }
 
     void HookShot()
@@ -149,8 +155,6 @@ public class FrogForm : MonoBehaviour
         float length = 0;
         float distance = _hookRange;
         
-        RaycastHit2D hookHit;
-        HookAnchor hookAnchor = null;
         float previousDistance = 0;
         
         while (_currentState == HookingState.Hooking && length < _hookRange)
@@ -161,36 +165,40 @@ public class FrogForm : MonoBehaviour
             
             _tongueLength = length;
             
-            hookHit = Physics2D.Raycast(_rb.position, Player.Instance.Movement.Facing, length, _includedLayers);
-            
             RaycastHit2D[] hookHits = Physics2D.RaycastAll(_rb.position, Player.Instance.Movement.Facing, length, _includedLayers);
-            
-            
-            
-            if (hookHit.collider != null)
+
+            foreach (RaycastHit2D hit in hookHits)
             {
-                _pullable = hookHit.collider.GetComponent<Pullable>();
-                hookAnchor = hookHit.collider.GetComponent<HookAnchor>();
-            }
-            
-            if (hookAnchor != null)
-            {
-                _currentState = HookingState.Flying;
-                _anchorPosition = hookHit.point;
-            }
-            
-            if (_pullable != null)
-            {
-                _currentState = HookingState.Pulling;
-                _targetTransform  = _pullable.PullTransform;
-                _pullable.Pull(_rb.position, _pullingSpeed, _pullingOffset);
+                
+                if (hit.collider.TryGetComponent(out HookPassThrough _)) continue;
+
+                if (hit.collider.TryGetComponent(out _pullable))
+                {
+                    _currentState = HookingState.Pulling;
+                    _targetTransform  = _pullable.PullTransform;
+                    _pullable.Pull(_rb.position, _pullingSpeed, _pullingOffset);
+                    break;
+                }
+
+                if (hit.collider.TryGetComponent(out HookAnchor _))
+                {
+                    _currentState = HookingState.Flying;
+                    _anchorPosition = hit.point;
+                    break;
+                }
+
+                _currentState = HookingState.Retracting;
+                break;
             }
             
             yield return new WaitForFixedUpdate();
         }
+        
+        if (_currentState == HookingState.Hooking) _currentState = HookingState.Retracting;
 
         Player.Instance.State.GetInAir(true);
         
+        if (_currentState == HookingState.Flying) _ramHitBox.SetActive(true);
         while (_currentState == HookingState.Flying && distance > _flyingOffset)
         {
             distance = Vector2.Distance(_rb.position, _anchorPosition);
@@ -209,6 +217,8 @@ public class FrogForm : MonoBehaviour
             
             yield return new WaitForFixedUpdate();
         }
+        
+        _ramHitBox.SetActive(false);
         
         Player.Instance.State.GetInAir(false);
 
@@ -237,7 +247,7 @@ public class FrogForm : MonoBehaviour
             yield return new WaitForFixedUpdate();
         }
         
-        while (_currentState == HookingState.Hooking && length > 0)
+        while (_currentState == HookingState.Retracting && length > 0)
         {
             progress -= Time.fixedDeltaTime / _hookingTime;
             progress = Mathf.Clamp01(progress);
@@ -267,6 +277,7 @@ public class FrogForm : MonoBehaviour
         if (_currentState == HookingState.Flying) Player.Instance.State.GetInAir(false);
         if (_targetTransform != null) _pullable.CancelPulling();
         
+        _ramHitBox.SetActive(false);
         _targetTransform  = null;
         _pullable = null;
         _hookingRoutine  = null;

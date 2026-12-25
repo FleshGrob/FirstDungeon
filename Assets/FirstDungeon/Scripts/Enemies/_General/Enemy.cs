@@ -48,6 +48,7 @@ public abstract class Enemy : MonoBehaviour
     public GameObject Room { get; private set; }
     public bool IsInAir => _pullable != null && _pullable.IsInAir;
     public bool IsActing { get; protected set; }
+    public bool IsStunned => _isStunned;
     public float CastTimeLeft  { get; protected set; }
     public Collider2D RoomCol { get; protected set; }
     public bool IsShielded { get; private set; }
@@ -204,7 +205,7 @@ public abstract class Enemy : MonoBehaviour
     
     public void SetShielded(bool value) => IsShielded = value;
 
-    void SetStunned(bool value)
+    public void SetStunned(bool value)
     {
         if (value)
         {
