@@ -46,6 +46,9 @@ TagManager:
   - name: Ground
     uniqueID: 3074037635
     locked: 0
+  - name: GroundObjects
+    uniqueID: 2968525497
+    locked: 0
   - name: Bog
     uniqueID: 1470450265
     locked: 0

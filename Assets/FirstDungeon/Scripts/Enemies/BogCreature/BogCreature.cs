@@ -69,7 +69,7 @@ public class BogCreature : Enemy
         try
         {
             IsActing = true;
-            _canWalk = false;
+            Root();
 
             CastTimeLeft = _config.BasicAttackCastTime;
             float attackDurationLeft = _config.BasicAttackDuration;
@@ -95,7 +95,7 @@ public class BogCreature : Enemy
         {
             _rootAttack.gameObject.SetActive(false);
             IsActing = false;
-            _canWalk = true;
+            UnRoot();
         }
     }
 
@@ -109,7 +109,7 @@ public class BogCreature : Enemy
         try
         {
             IsActing = true;
-            _canWalk = false;
+            Root();
         
             Vector2 targetVector = Player.Instance.Transform.position - transform.position;
             Vector2 currentVector = targetVector;
@@ -171,7 +171,7 @@ public class BogCreature : Enemy
         {
             _acidBeam.gameObject.SetActive(false);
             IsActing = false;
-            _canWalk = true;
+            UnRoot();
         }
     }
     

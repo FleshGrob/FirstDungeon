@@ -9,34 +9,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6b2c2722052441f88af885a90181256, type: 3}
-  m_Name: MageConfig
-  m_EditorClassIdentifier: 
+  m_Script: {fileID: 11500000, guid: 6a286b87cc15c440e8abcc2aede0d477, type: 3}
+  m_Name: MushroomConfig
+  m_EditorClassIdentifier: Assembly-CSharp::MushroomConfig
   Hp: 27
   PatrolRadius: 2
   PatrolIdleTimeMin: 2
   PatrolIdleTimeMax: 4
-  PatrolMoveSpeed: 0.8
+  PatrolMoveSpeed: 1
   AggroRadius: 6
-  ChaseMoveSpeed: 0.8
-  BasicAttackCooldown: 2.5
+  ChaseMoveSpeed: 1
+  BasicAttackCooldown: 3
   BasicAttackCastTime: 1
   BasicAttackDamage: 1
-  BasicAttackRange: 6
-  BasicAttackDuration: 0
-  SpecialAttackCooldownMin: 5
-  SpecialAttackCooldownMax: 7
+  BasicAttackRange: 2
+  BasicAttackDuration: 5
+  SpecialAttackCooldownMin: 8
+  SpecialAttackCooldownMax: 10
   SpecialAttackCastTime: 1.5
   SpecialAttackDamage: 1
-  SpecialAttackRange: 6
+  SpecialAttackRange: 10
   SpecialAttackDuration: 0
   DefenseCooldown: 10
   ProjectileDetectRadius: 2
-  PlayerProximityRadius: 3
-  PlayerProximityCooldown: 4
-  ProjectileSpeed: 7
-  ExplosionStunDuration: 1.5
-  TeleportRadius: 5
-  TeleportTimerInterval: 8
-  TeleportMaxAttempts: 15
-  TeleportCastTime: 1
+  PlayerProximityRadius: 0
+  PlayerProximityCooldown: 0
+  DefenseDuration: 2
+  SpecialAttackSpeed: 10

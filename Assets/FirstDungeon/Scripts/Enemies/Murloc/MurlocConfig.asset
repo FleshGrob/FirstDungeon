@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a286b87cc15c440e8abcc2aede0d477, type: 3}
-  m_Name: MushroomConfig
-  m_EditorClassIdentifier: Assembly-CSharp::MushroomConfig
+  m_Script: {fileID: 11500000, guid: bd6a5f66ade2f48398297a0e364342c9, type: 3}
+  m_Name: MurlocConfig
+  m_EditorClassIdentifier: Assembly-CSharp::MurlocConfig
   Hp: 27
   PatrolRadius: 2
   PatrolIdleTimeMin: 2
@@ -19,20 +19,25 @@ MonoBehaviour:
   PatrolMoveSpeed: 1
   AggroRadius: 6
   ChaseMoveSpeed: 1
-  BasicAttackCooldown: 3
-  BasicAttackCastTime: 1
+  BasicAttackCooldown: 4
+  BasicAttackCastTime: 0.5
   BasicAttackDamage: 1
   BasicAttackRange: 1
-  BasicAttackDuration: 5
+  BasicAttackDuration: 0.5
   SpecialAttackCooldownMin: 8
   SpecialAttackCooldownMax: 10
   SpecialAttackCastTime: 1.5
   SpecialAttackDamage: 1
-  SpecialAttackRange: 10
-  SpecialAttackDuration: 0
-  DefenseCooldown: 10
-  ProjectileDetectRadius: 2
+  SpecialAttackRange: 7
+  SpecialAttackDuration: 5
+  DefenseCooldown: 0
+  ProjectileDetectRadius: 0
   PlayerProximityRadius: 0
   PlayerProximityCooldown: 0
-  DefenseDuration: 2
-  SpecialAttackSpeed: 10
+  StunFromRamDuration: 2
+  FirstSpitSize: 0.5
+  SpitHoldTime: 0.1
+  DelayBetweenSpits: 0.2
+  SecondSpitSize: 0.8
+  SecondSpitDuration: 0.5
+  SpecialAttackSpeed: 1.5

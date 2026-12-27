@@ -6,8 +6,6 @@ namespace FirstDungeon.Scripts.OtherScripts
 {
     public class Projectile : MonoBehaviour
     {
-        [SerializeField] Color _darkColor;  
-        
         float _speed;
         int _damage;
         
@@ -32,7 +30,7 @@ namespace FirstDungeon.Scripts.OtherScripts
             {
                 Damage damage = new Damage
                 {
-                    Amount = _damage,
+                    Amount = _damage
                 };
                 
                 if (damageable.TakeDamage(damage) > 0) _onHit?.Invoke();
